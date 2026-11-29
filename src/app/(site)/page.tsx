@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Container, Divider, Eyebrow, Heading } from "@/components/ui";
+import { Button, Container, Divider, Eyebrow, Heading } from "@/components/ui";
 import { site } from "@/content/strings";
 import archivalPrint from "../../../public/images/drugi-dom-valivade-kolhapur.webp";
 
@@ -43,6 +43,9 @@ export default function HomePage() {
           <p className="text-lead text-muted">
             We are preparing a new online home for Drugi Dom. Please visit again soon.
           </p>
+          <div className="mt-10">
+            <Button href={site.contactHref}>{site.contactLabel}</Button>
+          </div>
         </Container>
       </main>
 
