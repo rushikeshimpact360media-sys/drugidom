@@ -9,4 +9,6 @@ export const site = {
   imagePlaceholder: "Image to be supplied",
   conceptualRender: "Conceptual render",
   projectPhotograph: "Project photograph",
+  contactLabel: "Contact us",
+  contactHref: "/contact",
 } as const;
