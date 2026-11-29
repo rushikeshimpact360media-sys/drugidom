@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/*
+ * Drugi Dom design tokens.
+ * Brand palette from the project brief, plus a few derived tones that keep
+ * WCAG 2.2 AA contrast (see /styleguide for the measured ratios).
+ */
+@theme {
+  /* Brand palette */
+  --color-heritage: #30251f; /* heritage brown: primary text, dark sections */
+  --color-cream: #f2ebdd; /* archive cream: main background */
+  --color-polish-red: #8c3035; /* accents, primary buttons */
+  --color-forest: #35483d; /* secondary dark sections */
+  --color-gold: #b69a68; /* decorative rules, text on dark only */
+
+  /* Derived tones */
+  --color-paper: #faf6ee; /* lighter surface for cards */
+  --color-muted: #5e5047; /* secondary text on light */
+  --color-gold-deep: #7a6338; /* gold-toned text on light (AA) */
+  --color-line: #d9cdb8; /* hairlines and borders on light */
+  --color-heritage-soft: #43352d; /* raised surfaces on dark */
+
+  /* Typography */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+
+  /* Editorial type scale (fluid) */
+  --text-display: clamp(3rem, 2rem + 5vw, 6.5rem);
+  --text-display--line-height: 1;
+  --text-h1: clamp(2.5rem, 1.9rem + 3vw, 4.5rem);
+  --text-h1--line-height: 1.05;
+  --text-h2: clamp(2rem, 1.6rem + 2vw, 3.25rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-h3--line-height: 1.25;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.35;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.6;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+
+  /* Layout */
+  --container-narrow: 42rem;
+  --container-default: 72rem;
+  --container-wide: 90rem;
+
+  /* Motion: subtle only */
+  --ease-museum: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    --focus-ring: var(--color-polish-red);
+    color-scheme: light;
+  }
+
+  /* Dark sections switch the focus ring to gold, which passes 3:1 there. */
+  [data-tone="dark"] {
+    --focus-ring: var(--color-gold);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-heritage);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-polish-red);
+    color: var(--color-cream);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
