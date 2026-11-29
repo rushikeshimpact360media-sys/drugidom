@@ -10,6 +10,5 @@ export const site = {
   conceptualRender: "Conceptual render",
   projectPhotograph: "Project photograph",
   contactLabel: "Contact us",
-  /** Current contact form on the existing WordPress site. Replace once the new site has its own. */
-  contactHref: "https://drugidom.in/contact-us/",
+  contactHref: "/contact",
 } as const;

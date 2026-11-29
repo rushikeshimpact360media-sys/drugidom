@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { SimpleFooter } from "@/components/layout/SimpleFooter";
+import { SimpleHeader } from "@/components/layout/SimpleHeader";
 import { Button, Container, Divider, Eyebrow, Heading } from "@/components/ui";
 import { site } from "@/content/strings";
 import archivalPrint from "../../../public/images/drugi-dom-valivade-kolhapur.webp";
@@ -13,12 +15,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="flex min-h-dvh flex-col bg-print text-heritage">
-      <header>
-        <Container width="wide" className="flex items-center justify-between py-6">
-          <p className="font-display text-2xl font-medium tracking-wide">{site.name}</p>
-          <p className="text-eyebrow font-semibold uppercase tracking-[0.22em] text-gold-deep">{site.tagline}</p>
-        </Container>
-      </header>
+      <SimpleHeader />
 
       <main className="flex-1">
         <Container width="wide" className="px-0 sm:px-6 lg:px-10">
@@ -49,11 +46,7 @@ export default function HomePage() {
         </Container>
       </main>
 
-      <footer className="border-t border-line">
-        <Container width="wide" className="py-6 text-center text-sm text-muted">
-          © {site.name}
-        </Container>
-      </footer>
+      <SimpleFooter />
     </div>
   );
 }
